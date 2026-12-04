@@ -71,11 +71,12 @@ jobs:
             fi
           done <outdated.txt
 
-          {
-            echo "$(jq '[.[] | select(.version and (.version.outdated | not))] | length' livecheck.json) casks are up to date."
-            echo "Outdated: $(tr '\n' ' ' <outdated.txt)"
-            echo "Bumped: ${bumped[*]:-none}"
-          } >>"$GITHUB_STEP_SUMMARY"
+          # The report goes into the step summary and, as an annotation, onto the run page.
+          current="$(jq '[.[] | select(.version and (.version.outdated | not))] | length' livecheck.json)"
+          unchecked="$(jq '[.[] | select(.status == "error")] | length' livecheck.json)"
+          report="$current up to date, $(wc -l <outdated.txt | tr -d ' ') outdated, $unchecked could not be checked; bumped: ${bumped[*]:-none}"
+          echo "$report" >>"$GITHUB_STEP_SUMMARY"
+          echo "::notice::$report"
           echo "casks=$(IFS=,; echo "${bumped[*]:-}")" >>"$GITHUB_OUTPUT"
           exit "$failed"
 
