@@ -81,6 +81,7 @@ jobs:
           exit "$failed"
 
       - name: Test the bumped casks
+        # Installs and uninstalls each bumped cask, so a version that does not install is never pushed.
         if: steps.bump.outputs.casks != ''
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
