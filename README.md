@@ -29,7 +29,7 @@ brew uninstall --cask powehi-l/tap/pandatv   # 加 --zap 会连同 ~/Library 下
 1. `brew livecheck --json` 找出版本落后的 cask。
 2. 对每个落后的 cask 运行 `brew bump-cask-pr --write-only --commit`：下载各个架构的安装包、更新 SHA-256 和版本号，跑 `brew audit` 与 `brew style --fix`，然后生成一个提交。
 3. `brew test-bot --only-casks` 在 macOS runner 上审计并实际安装、卸载这些 cask。
-4. 测试通过后用 `Homebrew/actions/git-try-push` 推送到 `main`。
+4. 测试通过后用 `Homebrew/actions/git-try-push` 推送到 `main`。用 `GITHUB_TOKEN` 推送的提交不会再触发 `tests.yml`，所以安装测试放在推送之前。
 
 某个 cask 升级失败不会影响其他 cask，但这次运行会被标记为失败，方便发现问题。
 
