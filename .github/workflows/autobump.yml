@@ -51,8 +51,12 @@ jobs:
           HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: |
-          # `brew livecheck` fails when it cannot check a single cask; bump the others anyway.
-          brew livecheck --tap="$TAP_NAME" --casks --full-name --newer-only --json >livecheck.json || true
+          # `brew livecheck` fails when it cannot check a single cask, so the others are
+          # bumped anyway, but a run without any result means the check itself is broken.
+          brew livecheck --tap="$TAP_NAME" --casks --full-name --json >livecheck.json || true
+          jq -e 'type == "array"' livecheck.json >/dev/null ||
+            { echo "::error::brew livecheck returned no results for the $TAP_NAME tap"; exit 1; }
+
           jq -r '.[] | select(.status == "error") | "::warning::livecheck could not check \(.formula // .cask)"' livecheck.json
           jq -r '.[] | select(.cask and .version.outdated) | "\(.cask) \(.version.latest)"' livecheck.json >outdated.txt
 
@@ -67,6 +71,11 @@ jobs:
             fi
           done <outdated.txt
 
+          {
+            echo "$(jq '[.[] | select(.version and (.version.outdated | not))] | length' livecheck.json) casks are up to date."
+            echo "Outdated: $(tr '\n' ' ' <outdated.txt)"
+            echo "Bumped: ${bumped[*]:-none}"
+          } >>"$GITHUB_STEP_SUMMARY"
           echo "casks=$(IFS=,; echo "${bumped[*]:-}")" >>"$GITHUB_OUTPUT"
           exit "$failed"
 

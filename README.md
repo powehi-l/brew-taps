@@ -82,7 +82,7 @@ brew bump-cask-pr --write-only --commit --no-fork --version=<版本> powehi-l/ta
 | --- | --- |
 | `Casks/` | Cask 定义 |
 | `.github/workflows/autobump.yml` | 定时检查并升级 cask |
-| `.github/workflows/tests.yml` | 推送和 PR 时运行 `brew test-bot` |
+| `.github/workflows/tests.yml` | 推送和 PR 时运行 `brew test-bot`，只改 workflow 或 README 时跳过 |
 | `.github/workflows/publish.yml` | 手动发布 formula 的 bottle |
 
 `brew help`、`man brew`，或参考 [Homebrew 文档](https://docs.brew.sh)。

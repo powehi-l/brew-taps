@@ -5,7 +5,14 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      # `brew test-bot` fails on a change that has no formula or cask to test.
+      - .github/**
+      - README.md
   pull_request:
+    paths-ignore:
+      - .github/**
+      - README.md
 
 permissions: {}
 
