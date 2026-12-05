@@ -1,9 +1,9 @@
 cask "pandatv" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.2.2"
-  sha256 arm:   "23786e26d1835566461b89e07718ff8c1d677319b88531c46e8b068bb1afb23c",
-         intel: "9ff52efc95a76470c2a1cf8ca28d48f9878ad335c6794e589b5adc440613decb"
+  version "1.2.4"
+  sha256 arm:   "f321efe9a6013e46adc61c862055657b66f9db66cc0f7785593d817344d68135",
+         intel: "ac5e3681dcd3bce239a2af428c4dc86f1259f4aa043d8e869e4ad4d9db36c213"
 
   url "https://github.com/7788dev/PandaTv/releases/download/v#{version}/Panda-#{version}-mac-#{arch}.dmg"
   name "PandaTv"
